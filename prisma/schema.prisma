@@ -74,3 +74,12 @@ model Verification {
   @@index([identifier])
   @@map("verification")
 }
+
+
+model AppConfig {
+  id        String   @id @default(cuid())
+  name      String
+  config    Json
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
